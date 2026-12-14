@@ -1,0 +1,53 @@
+# Fractional Knapsack using Greedy Method
+
+def fractional_knapsack(weights, profits, capacity):
+    n = len(weights)
+
+    # Calculate profit-to-weight ratio
+    items = []
+    for i in range(n):
+        ratio = profits[i] / weights[i]
+        items.append((ratio, weights[i], profits[i]))
+
+    # Sort items in descending order of ratio
+    items.sort(reverse=True)
+
+    total_profit = 0.0
+
+    for ratio, weight, profit in items:
+        if capacity == 0:
+            break
+
+        # Take the complete item
+        if weight <= capacity:
+            total_profit += profit
+            capacity -= weight
+
+        # Take a fraction of the item
+        else:
+            fraction = capacity / weight
+            total_profit += profit * fraction
+            capacity = 0
+
+    return total_profit
+
+
+# Main program
+n = int(input("Enter number of items: "))
+
+weights = []
+profits = []
+
+for i in range(n):
+    print("Enter weight and profit of item", i + 1)
+    w = float(input("Weight: "))
+    p = float(input("Profit: "))
+
+    weights.append(w)
+    profits.append(p)
+
+capacity = float(input("Enter knapsack capacity: "))
+
+max_profit = fractional_knapsack(weights, profits, capacity)
+
+print("Maximum profit =", round(max_profit, 2))
