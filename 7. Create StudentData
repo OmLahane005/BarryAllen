@@ -1,0 +1,51 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract StudentData {
+
+    // Structure to store student details
+    struct Student {
+        uint id;
+        string name;
+        uint age;
+        uint marks;
+    }
+
+    // Array to store student records
+    Student[] public students;
+
+    // Function to add student details
+    function addStudent(
+        uint _id,
+        string memory _name,
+        uint _age,
+        uint _marks
+    ) public {
+        students.push(
+            Student(_id, _name, _age, _marks)
+        );
+    }
+
+    // Function to get total number of students
+    function getStudentCount() public view returns (uint) {
+        return students.length;
+    }
+
+    // Function to get student details by index
+    function getStudent(uint index)
+        public
+        view
+        returns (uint, string memory, uint, uint)
+    {
+        require(index < students.length, "Invalid student index");
+
+        Student memory s = students[index];
+
+        return (s.id, s.name, s.age, s.marks);
+    }
+
+    // Fallback function
+    fallback() external payable {
+        // Executes when unknown function is called
+    }
+}
